@@ -1,0 +1,53 @@
+# Zomato style order intelligence capstone — Part A
+
+Part A creates the synthetic inputs, cleans and audits the order data, makes a fixed stratified split, and records training-only descriptive and inferential analysis. Run from the repository root:
+
+```powershell
+python data/generate_data.py
+python scripts/partA_clean_and_audit.py
+```
+
+The generator is deterministic (seed 2026). The analysis script uses an 80/20 split stratified on `cancelled` with seed 42. All learned outlier fences, fill values, exploratory statistics, and hypothesis tests use the training split only. The missing-value CSVs are retained for Part B cross-validation; the separate imputed files support the Part A joins and tests.
+
+## `orders.csv` data dictionary
+
+| Column | Meaning |
+| --- | --- |
+| `order_id` | Unique synthetic order identifier. |
+| `customer_id` | Customer key; joins to `customers.csv`. |
+| `restaurant_id` | Restaurant key; joins to `restaurants.csv`. |
+| `order_ts` | Order timestamp, deliberately stored in year-first or day-first text format. |
+| `city` | Customer city associated with the order; contains deliberate case, whitespace, and spelling variation. |
+| `items` | Number of items in the order; includes impossible zero values and extreme baskets. |
+| `order_value_inr` | Order value in INR; includes currency-formatted text and intentional extreme values. |
+| `distance_km` | Delivery distance in kilometres; includes missing and negative values. |
+| `prep_time_min` | Restaurant preparation time in minutes; includes missing values. |
+| `rider_load` | Rider's current order load; includes missing values. |
+| `weather` | Weather category (`clear`, `rain`, `heavy_rain`); includes missing values encoded as text `NA`. |
+| `payment_mode` | Payment method (`upi`, `card`, `cod`, or `wallet`). |
+| `promo_used` | Whether a promotion was used (0/1). |
+| `delivery_time_min` | Delivery duration in minutes. |
+| `cancelled` | Whether the order was cancelled (0/1); split stratification label. |
+| `refund_issued` | Whether a refund was issued; deliberately leaky and not used in the correlation shortlist. |
+
+## Other files
+
+- `data/generate_data.py` — deterministic synthetic data generator; writes all raw input files below.
+- `data/restaurants.csv` — 240 restaurant records with cuisine, rating, average preparation time, and price tier.
+- `data/customers.csv` — 1,800 customer records with city, order activity, value, promotion, and late-night features.
+- `data/anomaly_truth.csv` — order identifiers of the injected extreme-basket orders.
+- `data/interactions.csv` — sparse user/restaurant rating interactions (`user_id`, `restaurant_id`, `rating`).
+- `data/tickets.csv` — 600 support tickets with ticket ID, text, and category.
+- `data/help_center.json` — help-centre policy documents with document IDs and text.
+- `data/golden_set.json` — retrieval questions and expected help-centre document IDs.
+- `data/train.csv` and `data/test.csv` — cleaned, stratified splits with missing values retained and `is_value_outlier` flags added.
+- `data/train_imputed.csv` and `data/test_imputed.csv` — same splits after applying training-only numeric medians and weather mode.
+- `src/cleaning.py` — reusable cleaning, outlier flagging, and train/test imputation functions.
+- `scripts/partA_clean_and_audit.py` — Part A end-to-end pipeline and assertions.
+- `reports/partA_data_audit.md` — cleaning audit, joins, NumPy cross-checks, exploratory analysis, and hypothesis tests.
+
+## Dependencies
+
+Python 3.10 or newer, NumPy, pandas, SciPy, and scikit-learn.
+
+

@@ -52,3 +52,20 @@ The generator is deterministic (seed 2026). The analysis script uses an 80/20 sp
 Python 3.10 or newer, NumPy, pandas, SciPy, and scikit-learn.
 
 
+Part B models
+
+Install the requirements, generate the deterministic source files, and run the stages in order from the repository root:
+
+```powershell
+python -m pip install -r requirements.txt
+python data/generate_data.py
+python scripts/partA_clean_and_audit.py
+python scripts/partB_eta_model.py
+python scripts/partB_cancel_risk.py
+python scripts/partB_neural_challenger.py
+```
+
+- `reports/partB_eta_model.md` and `experiments/experiment_log.csv` — the ETA model protocol, model comparisons, held-out error analysis, and run history.
+- `reports/partB_cancel_risk.md` — cancellation validation, cost threshold, tree analysis, and SHAP explanations.
+- `reports/partB_neural_challenger.md` — the neural network training history and comparison at the Stage 2 threshold.
+- `models/eta_pipeline.joblib`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json`, and `models/cancel_mlp.pt` — saved serving pipelines, threshold, and neural checkpoint.

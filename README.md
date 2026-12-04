@@ -1,4 +1,5 @@
-# Zomato style order intelligence capstone — Part A
+# Zomato style order intelligence capstone
+Part A
 
 Part A creates the synthetic inputs, cleans and audits the order data, makes a fixed stratified split, and records training-only descriptive and inferential analysis. Run from the repository root:
 

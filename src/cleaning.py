@@ -31,11 +31,11 @@ def clean_orders(df: pd.DataFrame, audit: list[dict[str, Any]] | None = None) ->
     out["weather"] = out["weather"].replace("NA", np.nan)
     log.append({"stage": "cleaning step 2: standardize strings", "rows": len(out), "missing": _missing_count(out)})
 
-    out["order_value_inr"] = pd.to_numeric(out["order_value_inr"].astype(str).str.replace(r"^INR\s","", regas=True).str.replace(",", "", regas=False),
+    out["order_value_inr"] = pd.to_numeric(out["order_value_inr"].astype(str).str.replace(r"^INR\s","", regex=True).str.replace(",", "", regex=False),
                                            errors="raise",
                                            )
     ts = out["order_ts"].astype(str)
-    year_first = ts.str.matchr("^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
+    year_first = ts.str.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$")
     day_first = ts.str.match(r"^\d{2}/\d{2}/\d{4} \d{2}:\d{2}$")
     parsed = pd.Series(pd.NaT, index=out.index, dtype="datetime64[ns]")
     parsed.loc[year_first] = pd.to_datetime(ts.loc[year_first], format="%Y-%m-%d %H:%M", errors="raise")
@@ -48,7 +48,7 @@ def clean_orders(df: pd.DataFrame, audit: list[dict[str, Any]] | None = None) ->
                 "rows": len(out),
                 "missing": _missing_count(out)})
 
-    out = out.loc[(out["items"] != 0) & (out["distence_km"].isna() | (out["distence_km"] >= 0))].copy()
+    out = out.loc[(out["items"] != 0) & (out["distance_km"].isna() | (out["distance_km"] >= 0))].copy()
     log.append({"stage": "cleaning step 4: remove impossible values",
                 "rows": len(out),
                 "missing": _missing_count(out)})
@@ -79,6 +79,6 @@ def impute_train_test(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.DataF
     fills["weather"] = str(weather_mode)
     a["weather"] = a["weather"].fillna(weather_mode)
     b["weather"] = b["weather"].fillna(weather_mode)
-    assert int(a.isna().sum().sum() == 0, "training imputation left missing values")
+    assert int(a.isna().sum().sum()) == 0, "training imputation left missing values"
 
     return a, b, fills

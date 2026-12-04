@@ -2,3 +2,7 @@ numpy
 pandas
 scipy
 scikit-learn
+xgboost
+imbalanced-learn
+shap
+torch

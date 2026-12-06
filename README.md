@@ -1,5 +1,5 @@
 # Zomato style order intelligence capstone
-Part A
+### Part A
 
 Part A creates the synthetic inputs, cleans and audits the order data, makes a fixed stratified split, and records training-only descriptive and inferential analysis. Run from the repository root:
 
@@ -52,7 +52,7 @@ The generator is deterministic (seed 2026). The analysis script uses an 80/20 sp
 Python 3.10 or newer, NumPy, pandas, SciPy, and scikit-learn.
 
 
-Part B models
+### Part B models
 
 Install the requirements, generate the deterministic source files, and run the stages in order from the repository root:
 

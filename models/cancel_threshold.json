@@ -1,0 +1,7 @@
+{
+  "threshold": 0.1,
+  "cost_fn_inr": 120,
+  "cost_fp_inr": 15,
+  "selection": "minimum OOF expected cost over thresholds 0.05 to 0.95, step 0.01",
+  "oof_cost_inr_per_1000": 5667.3285953177265
+}

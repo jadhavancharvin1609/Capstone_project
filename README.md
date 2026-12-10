@@ -79,3 +79,18 @@ python scripts/partC_customer_intelligence.py
 ```
 
 - `reports/partC_customer_intelligence.md` — customer segments and PCA, anomaly detection and sensitivity, plus item-based rating validation and recommendations.
+
+### Part D support assistant
+
+Install the requirements, then rebuild the local index and generate the report:
+
+```powershell
+python scripts/partD_build_index.py
+python scripts/partD_evaluate.py
+```
+
+The scripts run local embedding and cross-encoder inference. Ticket triage, answer generation, injection detection, and judging use deterministic stubs when a local instruction model is unavailable. The persisted Chroma folder and downloaded model cache are ignored by Git and can be rebuilt or downloaded again.
+
+- `reports/partD_support_assistant.md` — prompt triage, retrieval metrics, threshold selection, guardrail tests, and judge evaluation.
+- `app/` and `guardrails/` — importable support assistant, retrieval, input-security, and output privacy components.
+- `prompts/` — triage, grounded-answer, and judge templates; the few-shot triage prompt is generated from the text-disjoint evaluation setup.

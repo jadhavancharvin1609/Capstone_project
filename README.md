@@ -69,3 +69,13 @@ python scripts/partB_neural_challenger.py
 - `reports/partB_cancel_risk.md` — cancellation validation, cost threshold, tree analysis, and SHAP explanations.
 - `reports/partB_neural_challenger.md` — the neural network training history and comparison at the Stage 2 threshold.
 - `models/eta_pipeline.joblib`, `models/cancel_pipeline.joblib`, `models/cancel_threshold.json`, and `models/cancel_mlp.pt` — saved serving pipelines, threshold, and neural checkpoint.
+
+### Part C analysis
+
+After the Part A data files have been generated and cleaned, run:
+
+```powershell
+python scripts/partC_customer_intelligence.py
+```
+
+- `reports/partC_customer_intelligence.md` — customer segments and PCA, anomaly detection and sensitivity, plus item-based rating validation and recommendations.

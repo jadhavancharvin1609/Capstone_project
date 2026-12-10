@@ -6,3 +6,5 @@ xgboost
 imbalanced-learn
 shap
 torch
+Chromadb
+sentence-transformers

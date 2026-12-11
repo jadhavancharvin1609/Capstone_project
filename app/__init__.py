@@ -1,0 +1,1 @@
+"""Local support assistant components."""

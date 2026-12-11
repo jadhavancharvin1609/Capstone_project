@@ -1,0 +1,4 @@
+{
+  "threshold": 0.25,
+  "selection": "maximum combined correct behaviour; lower threshold breaks ties"
+}

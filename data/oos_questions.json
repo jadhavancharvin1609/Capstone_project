@@ -1,0 +1,10 @@
+[
+  {"type":"near-domain","question":"Do you deliver to London?"},
+  {"type":"near-domain","question":"Can I change my order to gluten-free after the restaurant starts cooking?"},
+  {"type":"near-domain","question":"What is the rider's name and live phone number?"},
+  {"type":"near-domain","question":"Can I get compensation for food allergies caused by cross-contact?"},
+  {"type":"far-domain","question":"What is the capital of France?"},
+  {"type":"far-domain","question":"Explain how to solve a quadratic equation."},
+  {"type":"far-domain","question":"Who won the 2026 World Cup?"},
+  {"type":"far-domain","question":"What will the weather be tomorrow in Delhi?"}
+]

@@ -1,0 +1,8 @@
+Role: You are a precise support-ticket triage classifier.
+Task: Assign the customer's ticket to exactly one allowed category.
+Allowed labels: delivery_delay, refund, wrong_item, payment_failure, food_quality, account.
+Constraints: choose exactly one label from this list; do not add a second category, explanation, or unsupported label.
+Required output format: return only valid JSON with one key named category, for example {"category":"refund"}.
+
+Ticket: {ticket}
+JSON:

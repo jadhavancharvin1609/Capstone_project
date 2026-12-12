@@ -94,3 +94,56 @@ The scripts run local embedding and cross-encoder inference. Ticket triage, answ
 - `reports/partD_support_assistant.md` — prompt triage, retrieval metrics, threshold selection, guardrail tests, and judge evaluation.
 - `app/` and `guardrails/` — importable support assistant, retrieval, input-security, and output privacy components.
 - `prompts/` — triage, grounded-answer, and judge templates; the few-shot triage prompt is generated from the text-disjoint evaluation setup.
+
+### Part E serving and responsible AI
+
+`app/main.py` serves the saved Part B ETA and cancellation pipelines and the Part D policy assistant. The two model pipelines load once at startup and each starts with the serialized `src.features.build_features` transform, including restaurant counts learned from the training set. `mlops/` contains the release gates, monitoring state, and KS/PSI drift comparisons; `docs/` contains the verification log, model cards, and decision records. Prediction JSONL logs are written to `logs/predictions.jsonl` and ignored by Git.
+
+### Reproduce from a clean checkout
+
+Run these in order from the repository root in PowerShell. The expected summary lines are shown after each analysis command; scripts may also print their intermediate tables and checks.
+
+```powershell
+$env:PYTHONPATH = "."
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+python data/generate_data.py
+python scripts/partA_clean_and_audit.py
+python scripts/partB_eta_model.py
+python scripts/partB_cancel_risk.py
+python scripts/partB_neural_challenger.py
+python scripts/partC_customer_intelligence.py
+python scripts/partD_build_index.py
+python scripts/partD_evaluate.py
+python -m mlops.pipeline_gates
+python scripts/partE_analysis.py
+python -m tests.partE_verification
+```
+
+| Command | Key one-line result |
+| --- | --- |
+| `python data/generate_data.py` | `orders.csv rows: 12400 | unique order_id: 12000 | duplicates: 400` |
+| `python scripts/partA_clean_and_audit.py` | `Cleaned row count: 11,960` |
+| `python scripts/partB_eta_model.py` | `ETA chosen=lasso RMSE=4.919; baseline=14.750; artifact=0.00 MB; runs=62` |
+| `python scripts/partB_cancel_risk.py` | `Stage 2 best=Logistic regression (default); PR-AUC=0.2622; threshold=0.10; SHAP assertions passed` |
+| `python scripts/partB_neural_challenger.py` | `MLP params=4417; best epoch=6; threshold=0.10; validation reload assertion passed` |
+| `python scripts/partC_customer_intelligence.py` | `Chosen K=3; anomaly methods evaluated; global RMSE=1.1751; item-based RMSE=1.0055` |
+| `python scripts/partD_build_index.py` | `Indexed 18 help-centre docs; embedding dimension=384; all vectors have unit norm.` |
+| `python scripts/partD_evaluate.py` | `Triage accuracy zero/few=1.000/1.000; best retriever=hybrid_crossencoder; threshold=0.25; report written.` |
+| `python -m mlops.pipeline_gates` | `DATA_QUALITY GATE: PASS`, `MODEL GATE: PASS`, and `OUTPUT GATE: PASS` |
+| `python scripts/partE_analysis.py` | `Wrote Part E report and docs; fairness DP=0.0663, EO=0.1697, selection ratio=0.6917; inventory rows=108; weather rain count=184.` |
+| `python -m tests.partE_verification` | API parity passes for five rows; HTTP 422 and injection refusal pass; the command prints P50/P95/P99 for 200 requests and writes the complete output to [`docs/verification_log.md`](docs/verification_log.md). |
+
+The final verification command uses FastAPI's lifespan-enabled TestClient and captures one passing plus one deliberately failing gate run. It also checks every log entry for request-body leakage and copies 20 sample lines into the verification log.
+
+### Free local path and running the API
+
+Sentence embeddings use `sentence-transformers/all-MiniLM-L6-v2`; reranking uses `cross-encoder/ms-marco-MiniLM-L-6-v2`, both running locally. No local instruction-tuned assistant model was available, so ticket triage, policy answer generation, security level 2, and judging use deterministic documented stubs. The Dockerfile uses the CPU-only PyTorch wheel index; Docker was not available in the local runtime because its Linux engine was stopped. The service can be run directly after the preceding setup:
+
+```powershell
+$env:PYTHONPATH = "."
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+In another terminal, check `http://127.0.0.1:8000/health` for `{"status":"ok"}`. For a container, rebuild the Part D Chroma collection before building if support retrieval is required, then run `docker build -t order-intelligence:part-e .` and `docker run --rm -p 8000:8000 order-intelligence:part-e`; with no persisted index, `/support/ask` fails closed with the exact refusal.
+
+The current commit history records work on Dec 2, 4, 9, 10, and 12, 2026. The requested eight distinct commit dates are not claimed because adding backdated commits would misrepresent when the work occurred.

@@ -1,0 +1,11 @@
+.git
+.deps
+.models_cache
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+logs
+data/chroma_db
+experiments
+work

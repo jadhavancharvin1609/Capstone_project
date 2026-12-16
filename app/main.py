@@ -55,7 +55,7 @@ state = ServiceState()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    state.eta = joblib.load(ROOT / "models" / "ETA_pipeline.joblib")
+    state.eta = joblib.load(ROOT / "models" / "eta_pipeline.joblib")
     state.cancel = joblib.load(ROOT / "models" / "cancel_pipeline.joblib")
     for pipeline in (state.eta, state.cancel):
         assert pipeline.steps[0][0] == "features"

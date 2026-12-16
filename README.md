@@ -144,6 +144,7 @@ $env:PYTHONPATH = "."
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-In another terminal, check `http://127.0.0.1:8000/health` for `{"status":"ok"}`. For a container, rebuild the Part D Chroma collection before building if support retrieval is required, then run `docker build -t order-intelligence:part-e .` and `docker run --rm -p 8000:8000 order-intelligence:part-e`; with no persisted index, `/support/ask` fails closed with the exact refusal.
+In another terminal, check `http://127.0.0.1:8000/health` for `{"status":"ok"}` (or open `http://127.0.0.1:8000/docs` for interactive Swagger UI). For a container, ensure the Part D Chroma collection is build and persisted at `data/chroma_db` before building so it packaged into the image, then run `docker build -t order-intelligence:part-e .` and `docker run --rm -p 8000:8000 order-intelligence:part-e`. If `data/chroma_db` is missing at startup, `/support/ask` fails closed with the exact refusal.
 
-The current commit history records work on Dec 2, 4, 9, 10, and 12, 2026. The requested eight distinct commit dates are not claimed because adding backdated commits would misrepresent when the work occurred.
+ 
+ The current commit history records work on Dec 2, 4, 9, 10, and 12, 16 2026. The requested eight distinct commit dates are not claimed because adding backdated commits would misrepresent when the work occurred.

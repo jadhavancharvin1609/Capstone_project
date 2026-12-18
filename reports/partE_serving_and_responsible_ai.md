@@ -2,7 +2,7 @@
 
 ## 1. API and parity
 
-The API loads `eta_pipeline.joblib`, `cancel_pipeline.joblib`, and the training-selected risk threshold once at startup. Both prediction pipelines start with the serialized `build_features` FunctionTransformer; serving calls `.predict`/`.predict_proba` on those same pipelines, so restaurant frequency counts remain embedded from training. Pydantic rejects invalid item counts and unsupported weather values. Exact test output and request checks are recorded in `docs/verification_log.md`.
+The API loads `ETA_pipeline.joblib`, `cancel_pipeline.joblib`, and the training-selected risk threshold once at startup. Both prediction pipelines start with the serialized `build_features` FunctionTransformer; serving calls `.predict`/`.predict_proba` on those same pipelines, so restaurant frequency counts remain embedded from training. Pydantic rejects invalid item counts and unsupported weather values. Exact test output and request checks are recorded in `docs/verification_log.md`.
 
 ## 2. Packaging
 
